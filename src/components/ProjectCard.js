@@ -105,8 +105,9 @@ export class ProjectCard extends HTMLElement {
         }
     }
     
-    // We import FontAwesome logic into shadow DOM or use external stylesheet link
+    // Page styles do not reach the shadow DOM, so Font Awesome is linked here too
     const styles = `
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
       <style>
         :host {
           display: block;
@@ -369,9 +370,6 @@ export class ProjectCard extends HTMLElement {
         .btn i {
             font-size: 1rem;
         }
-
-        /* FontAwesome fallback for Shadow DOM */
-        @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css");
       </style>
     `;
 
