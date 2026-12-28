@@ -6,7 +6,8 @@ export const skills = {
       { name: "TypeScript", icon: "ts" },
       { name: "Bootstrap", icon: "bootstrap" },
       { name: "React", icon: "react" },
-      { name: "Next.js", icon: "nextjs" }
+      { name: "Next.js", icon: "nextjs" },
+      { name: "Vue", icon: "vue" }
     ],
     backend: [
       { name: "Node.js", icon: "nodejs" },
@@ -15,10 +16,12 @@ export const skills = {
       { name: "Django", icon: "django" },
       { name: "FastAPI", icon: "fastapi" },
       { name: "Flask", icon: "flask" },
+      { name: "Laravel", icon: "laravel" },
       { name: "Java", icon: "java" },
       { name: "Springboot", icon: "spring" },
       { name: "MySQL", icon: "mysql" },
-      { name: "PostgreSQL", icon: "postgres" }
+      { name: "PostgreSQL", icon: "postgres" },
+      { name: "Redis", icon: "redis" }
     ],
     other: [
       // Lenguajes Estrictos / Bajo Nivel
@@ -32,6 +35,11 @@ export const skills = {
 
       // Herramientas de Desarrollo & DevOps
       { name: "Docker", icon: "docker" },
+      { name: "Podman", icon: null, textIcon: "POD" },
+      { name: "nginx", icon: "nginx" },
+      { name: "GitHub Actions", icon: "githubactions" },
+      { name: "Cloudflare", icon: "cloudflare" },
+      { name: "Sentry", icon: "sentry" },
       { name: "AWS", icon: "aws" },
       { name: "Azure", icon: "azure" },
       { name: "Git", icon: "git" },
