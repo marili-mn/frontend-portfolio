@@ -8,7 +8,8 @@ export const skills = {
       { name: "React", icon: "react" },
       { name: "Next.js", icon: "nextjs" },
       { name: "Angular", icon: "angular" },
-      { name: "Vue", icon: "vue" }
+      { name: "Vue", icon: "vue" },
+      { name: "Expo", customImg: "assets/svg/expo.svg" }
     ],
     backend: [
       { name: "Node.js", icon: "nodejs" },
