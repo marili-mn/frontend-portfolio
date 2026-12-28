@@ -1,13 +1,42 @@
 export const projects = [
   {
-    id: 6,
-    title: "Personal portfolio",
-    descriptionKey: "project6_desc",
-    techStack: ["html", "css", "js", "bootstrap"],
-    repoUrl: "https://github.com/marili-mn/frontend-portfolio",
-    demoUrl: "https://marili-mn.github.io/frontend-portfolio/",
+    id: 10,
+    title: "Estela",
+    descriptionKey: "project10_desc",
+    techStack: ["ts", "nextjs", "react"],
+    repoUrl: "https://github.com/marili-mn/estela",
+    demoUrl: "https://estela.amplify.app",
     hasPreview: true,
-    dateRange: "2021 - Present"
+    dateRange: "Dec 2026"
+  },
+  {
+    id: 11,
+    title: "Mi Ciudad Colón",
+    descriptionKey: "project11_desc",
+    techStack: ["react", "ts", "jest"],
+    repoUrl: "https://github.com/TauTech99/colon-turismo-app",
+    hasPreview: false,
+    dateRange: "Sep 2026 - Nov 2026"
+  },
+  {
+    id: 12,
+    title: "Team W - Project Management",
+    descriptionKey: "project12_desc",
+    techStack: ["nestjs", "angular", "ts", "postgresql", "nginx"],
+    repoUrl: "https://github.com/marili-mn/DAW-TeamW-Practices",
+    demoUrl: "https://equipow.vercel.app",
+    hasPreview: true,
+    dateRange: "Mar 2026 - Jun 2026"
+  },
+  {
+    id: 13,
+    title: "O.D.I.N. - Super App Security Kit",
+    descriptionKey: "project13_desc",
+    techStack: ["nodejs", "express", "python", "fastapi"],
+    repoUrl: "https://github.com/No-Country-simulation/S02-26-Equipo-57-Cybersecurity/tree/prototype",
+    demoUrl: "https://odin-cybersecurity.vercel.app",
+    hasPreview: true,
+    dateRange: "Feb 2026 - Mar 2026"
   },
   {
     id: 9,
@@ -93,5 +122,15 @@ export const projects = [
     demoUrl: "https://n1human.netlify.app/",
     hasPreview: true,
     dateRange: "Apr 2024 - Jul 2024"
+  },
+  {
+    id: 6,
+    title: "Personal portfolio",
+    descriptionKey: "project6_desc",
+    techStack: ["html", "css", "js", "bootstrap"],
+    repoUrl: "https://github.com/marili-mn/frontend-portfolio",
+    demoUrl: "https://marili-mn.github.io/frontend-portfolio/",
+    hasPreview: true,
+    dateRange: "2021 - Present"
   }
 ];

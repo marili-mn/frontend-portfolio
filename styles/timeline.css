@@ -91,6 +91,24 @@
   max-width: 800px; /* Restrict width for readability and aesthetic */
 }
 
+projects-timeline:not(.expanded) .timeline-item--older {
+  display: none;
+}
+
+.timeline-toggle {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 5px 20px;
+  cursor: pointer;
+}
+
+.timeline-toggle:hover,
+.timeline-toggle:focus-visible {
+  background: var(--clr-accent);
+  color: var(--clr-bg);
+}
+
 /* Connector (Small line from card to center spine - Optional, maybe for single column) */
 /* For grid layout, the "spine" is conceptual mostly, or acts as a background wire */
 

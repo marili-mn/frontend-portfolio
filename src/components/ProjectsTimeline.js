@@ -1,9 +1,14 @@
 import { projects } from '../data/projectsData.js';
 import { translationService } from '../services/TranslationService.js';
 
+// Older projects stay hidden until the visitor asks for them
+const VISIBLE_PROJECTS = 6;
+
 export class ProjectsTimeline extends HTMLElement {
   constructor() {
     super();
+    this.expanded = false;
+    this.animations = [];
   }
 
   connectedCallback() {
@@ -23,7 +28,7 @@ export class ProjectsTimeline extends HTMLElement {
   render() {
     // Projects are already sorted Newest -> Oldest in data
     const items = projects.map((project, index) => `
-      <div class="timeline-item" data-animate-item>
+      <div class="timeline-item${index >= VISIBLE_PROJECTS ? ' timeline-item--older' : ''}" data-animate-item>
         <div class="timeline-connector"></div>
         <project-card data-project='${JSON.stringify(project)}'></project-card>
       </div>
@@ -42,6 +47,7 @@ export class ProjectsTimeline extends HTMLElement {
         <div class="timeline-stack">
             <div class="timeline-line"></div>
             ${items}
+            <button type="button" class="node-label timeline-toggle"></button>
         </div>
 
         <!-- ROOT NODE -->
@@ -52,15 +58,38 @@ export class ProjectsTimeline extends HTMLElement {
 
       </div>
     `;
+
+    this.querySelector('.timeline-toggle').addEventListener('click', () => {
+        this.expanded = !this.expanded;
+        this.applyExpanded();
+        if (!this.expanded) this.querySelector('.timeline-toggle').scrollIntoView({ block: 'center' });
+    });
+    this.applyExpanded();
+  }
+
+  applyExpanded() {
+    const button = this.querySelector('.timeline-toggle');
+    this.classList.toggle('expanded', this.expanded);
+    button.textContent = translationService.t(this.expanded ? 'show_less' : 'show_older');
+    button.setAttribute('aria-expanded', this.expanded);
+    // The page height changed, so scroll positions must be measured again
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
   }
 
   initAnimations() {
+    // Drop animations bound to nodes from a previous render
+    this.animations.forEach(animation => {
+        animation.scrollTrigger?.kill();
+        animation.kill();
+    });
+    this.animations = [];
+
     // GSAP integration if available
     if (window.gsap && window.ScrollTrigger) {
         const items = this.querySelectorAll('.timeline-item');
         
         items.forEach((item, i) => {
-            gsap.fromTo(item,
+            this.animations.push(gsap.fromTo(item,
                 { opacity: 0, y: 50 },
                 {
                     opacity: 1, y: 0,
@@ -72,7 +101,7 @@ export class ProjectsTimeline extends HTMLElement {
                         toggleActions: 'play none none reverse'
                     }
                 }
-            );
+            ));
         });
 
         // Animate the line drawing? 
