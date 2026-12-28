@@ -133,6 +133,14 @@ input {
 .command { color: var(--console-prompt); font-weight: bold; }
 .title { color: #ffbd2e; font-weight: bold; } /* Accent color */
 .error { color: #ff5f56; }
+
+/* sysinfo / winfetch */
+.fetch { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 10px 0; }
+.fetch-logo { margin: 0; color: #00a4ef; font-family: Consolas, monospace; font-size: 14px; line-height: 1.15; }
+.fetch-info { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.fetch-online { color: var(--console-prompt); }
+.fetch-colors { display: flex; margin-top: 10px; }
+.fetch-colors span { width: 24px; height: 14px; }
 .indent { margin-left: 15px; }
 
 /* Alert overrides */

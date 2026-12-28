@@ -132,6 +132,9 @@ export const fallbackTranslations = {
     "console_cmd_skills": { "es": "Habilidades", "en": "Skills", "pt": "Habilidades", "de": "Fähigkeiten" },
     "console_cmd_projects": { "es": "Proyectos", "en": "Projects", "pt": "Projetos", "de": "Projekte" },
     "console_cmd_clear": { "es": "Limpiar", "en": "Clear", "pt": "Limpar", "de": "Löschen" },
+    "console_sys_windows": {"es": "nivel avanzado en Windows", "en": "advanced Windows user", "pt": "nível avançado em Windows", "de": "fortgeschrittene Windows-Kenntnisse"},
+    "console_sys_linux": {"es": "me manejo bien en servidores y WSL", "en": "comfortable with servers and WSL", "pt": "me viro bem em servidores e WSL", "de": "sicher im Umgang mit Servern und WSL"},
+    "console_sys_years": {"es": "años", "en": "years", "pt": "anos", "de": "Jahre"},
     "console_cmd_sysinfo": {
         "es": "Información técnica del sistema (Perfil de Ingeniería)",
         "en": "Technical system information (Engineering Profile)",

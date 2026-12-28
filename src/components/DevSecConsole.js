@@ -203,7 +203,7 @@ export class DevSecConsole extends HTMLElement {
 
         const promtElement = this.elements.promptCloneTemplate.cloneNode(true);
         promtElement.classList.remove('hidden-template');
-        promtElement.querySelector('.promtCloneInput').innerHTML = commandText;
+        promtElement.querySelector('.promtCloneInput').textContent = commandText;
         
         const output = this.selectCommandBlock(commandText);
         promtElement.querySelector('.promtCloneContent').appendChild(output);
@@ -246,6 +246,7 @@ export class DevSecConsole extends HTMLElement {
                 element = this.shadowRoot.getElementById('projects-template').cloneNode(true);
                 break;
             case 'sysinfo':
+            case 'winfetch':
                 return this.sysInfoCommand();
             case 'sudo':
                 return this.sudoCommand();
@@ -273,18 +274,34 @@ export class DevSecConsole extends HTMLElement {
     }
 
     sysInfoCommand() {
+        const t = (key) => translationService.t(key);
+        const now = new Date();
+        // Full-stack work since March 2022, same date as the "experience" command
+        const years = now.getFullYear() - 2022 - (now.getMonth() < 2 ? 1 : 0);
+        const rows = [
+            ['OS', 'Windows 11'],
+            ['User', `NT SERVICE\\TrustedInstaller (${t('console_sys_windows')})`],
+            ['Linux', t('console_sys_linux')],
+            ['Shell', 'PowerShell / Bash'],
+            ['Containers', 'Podman / Docker'],
+            ['Role', t('about_role')],
+            ['Uptime', `${years} ${t('console_sys_years')}`],
+            ['Status', '<span class="fetch-online">● Online & Open to Work</span>']
+        ];
+        const pane = '█'.repeat(8);
+        const half = Array(4).fill(`${pane} ${pane}`).join('\n');
+        const colors = ['#ff5f56', '#ffbd2e', '#00c878', '#00a4ef', '#9b7bff', '#888888'];
+
         const element = document.createElement('div');
-        
+        element.className = 'fetch';
         element.innerHTML = `
-            <div style="color: var(--accent); margin-bottom: 10px;">--- SYSTEM INFORMATION ---</div>
-            <div><span class="command">OS:</span> <a href="https://www.anduinos.com/" target="_blank" style="color: inherit; text-decoration: underline;">Anduin OS</a> (Cybersec Environment)</div>
-            <div><span class="command">Kernel:</span> Python 3.12 / Node.js 20</div>
-            <div><span class="command">Architecture:</span> x86_64 / Cloud Native</div>
-            <div><span class="command">Uptime:</span> 3 Years Active</div>
-            <div><span class="command">Privileges:</span> TrustedInstaller / SYSTEM</div>
-            <div><span class="command">Status:</span> <span style="color: #00ff00;">● Online & Open to Work</span></div>
-            <div><span class="command">Current Load:</span> 100% Focused on Backend Engineering</div>
-            <div style="margin-top: 10px; color: var(--gray);">Use 'skills' to see installed packages.</div>
+            <pre class="fetch-logo" aria-hidden="true">${half}\n\n${half}</pre>
+            <div class="fetch-info">
+                <div><span class="command">nahuel</span>@<span class="command">portfolio</span></div>
+                <div>----------------</div>
+                ${rows.map(([label, value]) => `<div><span class="command">${label}:</span> ${value}</div>`).join('')}
+                <div class="fetch-colors" aria-hidden="true">${colors.map(c => `<span style="background: ${c}"></span>`).join('')}</div>
+            </div>
         `;
         return element;
     }
@@ -363,7 +380,7 @@ export class DevSecConsole extends HTMLElement {
     renderProjects() {
         let projectsHtml = '<div class="list-group">';
         projects.forEach((project, index) => {
-            projectsHtml += `<a href="${project.repoUrl}" class="list-group-item list-group-item-action" target="_blank">${index + 1}. ${project.title}</a>`;
+            projectsHtml += `<a href="${project.repoUrl || project.links?.filter(l => l.type === 'repo').pop()?.url}" class="list-group-item list-group-item-action" target="_blank">${index + 1}. ${project.title}</a>`;
         });
         projectsHtml += '</div>';
         return projectsHtml;
