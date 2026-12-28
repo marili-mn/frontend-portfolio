@@ -48,6 +48,7 @@ export const skills = {
       { name: "Postman", icon: "postman" },
       
       // AI & Agentic Tools
+      { name: "Claude Code", customImg: "assets/svg/claude.svg" },
       { name: "Cursor AI", customImg: "assets/svg/cursor-seeklogo.svg" },
       { name: "Antigravity", customImg: "assets/svg/Google_Antigravity-logo.svg" },
       { name: "Google CLI", customImg: "assets/svg/Developer_Tools-512-color.svg" },

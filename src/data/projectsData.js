@@ -3,7 +3,7 @@ export const projects = [
     id: 10,
     title: "Estela",
     descriptionKey: "project10_desc",
-    techStack: ["ts", "nextjs", "react"],
+    techStack: ["ts", "nextjs", "react", "aws"],
     repoUrl: "https://github.com/marili-mn/estela",
     demoUrl: "https://estela.amplify.app",
     previewImage: "assets/img/estela-preview.jpg", // The demo refuses to load in an iframe
@@ -14,7 +14,7 @@ export const projects = [
     id: 11,
     title: "Mi Ciudad Colón",
     descriptionKey: "project11_desc",
-    techStack: ["react", "ts", "jest"],
+    techStack: ["react", "expo", "ts", "jest"],
     repoUrl: "https://github.com/TauTech99/colon-turismo-app",
     hasPreview: false,
     dateRange: "Sep 2026 - Nov 2026"

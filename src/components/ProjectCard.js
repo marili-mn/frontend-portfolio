@@ -1,5 +1,8 @@
 import { translationService } from '../services/TranslationService.js';
 
+// Icons that skillicons.dev does not have
+const LOCAL_ICONS = { expo: 'assets/svg/expo.svg' };
+
 export class ProjectCard extends HTMLElement {
   constructor() {
     super();
@@ -40,7 +43,7 @@ export class ProjectCard extends HTMLElement {
 
   getTechIcons(stack) {
     return stack.map(tech => 
-      `<img src="https://skillicons.dev/icons?i=${tech}" alt="${tech} icon" class="stack-icon" title="${tech}" loading="lazy" width="24" height="24">`
+      `<img src="${LOCAL_ICONS[tech] || `https://skillicons.dev/icons?i=${tech}`}" alt="${tech} icon" class="stack-icon" title="${tech}" loading="lazy" width="24" height="24">`
     ).join('');
   }
 
