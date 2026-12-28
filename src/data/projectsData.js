@@ -54,12 +54,12 @@ export const projects = [
     descriptionKey: "project7_desc",
     techStack: ["python", "fastapi", "postgresql", "js", "html", "css", "bootstrap"],
     hasPreview: true,
-    demoUrl: "https://credit-busters-demo-i2d9zoedr-marilis-projects.vercel.app/",
+    demoUrl: "https://credit-busters.vercel.app/",
     dateRange: "Sep 2025 - Oct 2025",
     links: [
         { type: 'repo', url: 'https://github.com/Nahuel-a/Equipo-17-Pymes', labelKey: 'repo_back' },
         { type: 'repo', url: 'https://github.com/marili-mn/CreditBusters', labelKey: 'repo_front' },
-        { type: 'demo', url: 'https://credit-busters-demo-i2d9zoedr-marilis-projects.vercel.app/', labelKey: 'live_demo' },
+        { type: 'demo', url: 'https://credit-busters.vercel.app/', labelKey: 'live_demo' },
         { type: 'demo', url: 'https://creditsbuster.onrender.com/docs', labelKey: 'deploy_back' }
     ]
   },
