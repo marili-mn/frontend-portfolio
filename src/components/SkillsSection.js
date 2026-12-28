@@ -392,15 +392,6 @@ export class SkillsSection extends HTMLElement {
           position: relative; height: 130px; padding: 1rem; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: all 0.2s ease; z-index: 2; overflow: hidden; --local-x: 50%; --local-y: 50%; 
         }
 
-        @media (max-width: 576px) {
-            .skills-wrapper { padding: 3rem 0.5rem; }
-            .skills-grid { grid-template-columns: repeat(3, 1fr); gap: 2px; }
-            .skill-card { height: 105px; padding: 0.5rem 0.25rem; }
-            .tech-icon, .tech-icon-text { width: 32px; height: 32px; }
-            .tech-icon-text { font-size: 1.1rem; }
-            .tech-name { font-size: 0.68rem; letter-spacing: 0; }
-        }
-
         /* Internal Axis Lines */
         .local-axis-x, .local-axis-y { position: absolute; background: var(--accent-color); pointer-events: none; transition: opacity 0.2s; opacity: 0; }
         .local-axis-x { top: 0; bottom: 0; left: var(--local-x); width: 1px; }
@@ -429,6 +420,18 @@ export class SkillsSection extends HTMLElement {
         
         .tech-coords.active { opacity: 1; font-weight: bold; }
 
+        @media (max-width: 576px) {
+            .skills-wrapper { padding: 3rem 0.5rem; }
+            .skills-grid { grid-template-columns: repeat(3, 1fr); gap: 2px; }
+            .skill-card { height: 105px; padding: 0.5rem 0.25rem; }
+            .tech-icon, .tech-icon-text { width: 32px; height: 32px; }
+            .tech-icon-text { font-size: 1.1rem; }
+            .tech-name { font-size: 0.68rem; letter-spacing: 0; }
+        }
+
+        @media (max-width: 380px) {
+            .tech-name { font-size: 0.6rem; }
+        }
       </style>
     `;
   }

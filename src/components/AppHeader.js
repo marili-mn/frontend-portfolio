@@ -255,6 +255,22 @@ export class AppHeader extends HTMLElement {
             }
         }
 
+        /* --- PHONES: keep the menu button inside the screen --- */
+        @media screen and (max-width: 576px) {
+            .nav-grid {
+                grid-template-columns: auto 1fr;
+                gap: 8px;
+            }
+
+            .nav-actions-area {
+                gap: 0;
+            }
+
+            .nav-actions-area .btn--tech {
+                padding: 8px 4px;
+            }
+        }
+
         /* --- SMALL MOBILE (iPhone SE, Fold - <= 380px) --- */
         @media screen and (max-width: 380px) {
             .nav-actions-area {
@@ -266,6 +282,9 @@ export class AppHeader extends HTMLElement {
                 padding: 6px 8px;
             }
             
+            .nav-actions-area .hover-brackets::before { margin-right: 0; }
+            .nav-actions-area .hover-brackets::after { margin-left: 0; }
+
             .nav__hamburger {
                 font-size: 1.2rem;
             }
