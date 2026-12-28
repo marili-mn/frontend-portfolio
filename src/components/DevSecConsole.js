@@ -3,6 +3,43 @@ import { skills } from '../data/skillsData.js';
 import { projects } from '../data/projectsData.js';
 import { translationService } from '../services/TranslationService.js';
 import { themeService } from '../services/ThemeService.js';
+import { ContactService } from '../services/ContactService.js';
+import { getCvUrl } from '../services/CvService.js';
+
+const COMMANDS = ['help', 'about', 'social', 'skills', 'education', 'experience', 'projects',
+    'cv', 'contact', 'ls', 'cat', 'sysinfo', 'winfetch', 'sudo', 'clear', 'exit'];
+
+const ALIASES = { dir: 'ls', type: 'cat', cls: 'clear' };
+
+// Text files shown by "ls". Each one prints the output of a command
+const FILES = { 'about.txt': 'about', 'experience.txt': 'experience', 'education.txt': 'education', 'contact.txt': 'contact' };
+
+const HIDDEN_FILE = '.vault/motto.txt';
+const MOTTO = 'Armored on the inside. Intuitive on the outside.';
+
+// "Mi Ciudad Colón" -> "mi-ciudad-colon", "O.D.I.N. - Super App..." -> "odin"
+const slugify = (title) => title.split(' - ')[0]
+    .normalize('NFD').replace(/[\u0300-\u036f.]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const editDistance = (a, b) => {
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+        const next = [i];
+        for (let j = 1; j <= b.length; j++) {
+            next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+        row = next;
+    }
+    return row[b.length];
+};
+
+const closest = (word, options) => {
+    const [best] = options
+        .map(option => ({ option, distance: editDistance(word, option) }))
+        .sort((x, y) => x.distance - y.distance);
+    return best && best.distance <= 2 && best.distance < word.length ? best.option : null;
+};
 
 export class DevSecConsole extends HTMLElement {
     constructor() {
@@ -112,9 +149,10 @@ export class DevSecConsole extends HTMLElement {
             hintDiv.innerHTML = translationService.t('console_hint');
         }
 
-        // 4. Prompt User
-        const promptUser = this.shadowRoot.querySelector('.prompt .title');
-        if(promptUser) promptUser.textContent = translationService.t('console_user');
+        // 4. Prompt User (the input line and the template cloned into the history)
+        this.shadowRoot.querySelectorAll('.prompt [data-prompt-user], #promptClone [data-prompt-user]').forEach(el => {
+            el.textContent = translationService.t('console_user');
+        });
     }
 
     applyTheme(theme) {
@@ -172,6 +210,9 @@ export class DevSecConsole extends HTMLElement {
     handleKeyDown(event) {
         if (event.key === "Enter") {
             this.enterCommand(event);
+        } else if (event.key === "Tab" && !event.shiftKey && event.target.value.trim()) {
+            event.preventDefault();
+            this.autocomplete(event.target);
         } else if (event.key === "ArrowUp") {
             event.preventDefault(); 
             this.navigateCommandHistory(1);
@@ -179,6 +220,25 @@ export class DevSecConsole extends HTMLElement {
             event.preventDefault(); 
             this.navigateCommandHistory(-1);
         }
+    }
+
+    autocomplete(input) {
+        const [, head, word] = input.value.match(/^(.*\s)?(\S*)$/);
+        const command = (head || '').trim().toLowerCase();
+        const target = ALIASES[command] || command;
+
+        let options = [];
+        if (!command) options = COMMANDS;
+        else if (target === 'cat') options = [...Object.keys(FILES), ...projects.map(p => slugify(p.title)), HIDDEN_FILE];
+        else if (target === 'ls') options = ['projects', '-a'];
+
+        const matches = options.filter(option => option.startsWith(word.toLowerCase()));
+        if (matches.length === 0) return;
+
+        // Complete up to the point where all the matches agree
+        let common = matches[0];
+        while (!matches.every(m => m.startsWith(common))) common = common.slice(0, -1);
+        input.value = (head || '') + common;
     }
 
     navigateCommandHistory(direction) {
@@ -220,7 +280,9 @@ export class DevSecConsole extends HTMLElement {
     }
 
     selectCommandBlock(command) {
-        const lowerCommand = command.toLowerCase();
+        const [name, ...args] = command.toLowerCase().split(/\s+/);
+        const lowerCommand = ALIASES[name] || name;
+        const argument = args.join(' ');
         let element;
 
         switch (lowerCommand) {
@@ -245,6 +307,16 @@ export class DevSecConsole extends HTMLElement {
             case 'projects':
                 element = this.shadowRoot.getElementById('projects-template').cloneNode(true);
                 break;
+            case '':
+                return document.createElement('span');
+            case 'cv':
+                return this.cvCommand();
+            case 'contact':
+                return this.contactCommand();
+            case 'ls':
+                return this.lsCommand(argument);
+            case 'cat':
+                return this.catCommand(argument);
             case 'sysinfo':
             case 'winfetch':
                 return this.sysInfoCommand();
@@ -276,8 +348,8 @@ export class DevSecConsole extends HTMLElement {
     sysInfoCommand() {
         const t = (key) => translationService.t(key);
         const now = new Date();
-        // Full-stack work since March 2022, same date as the "experience" command
-        const years = now.getFullYear() - 2022 - (now.getMonth() < 2 ? 1 : 0);
+        // Working since December 2021, same date as the "experience" command
+        const years = now.getFullYear() - 2021 - (now.getMonth() < 11 ? 1 : 0);
         const rows = [
             ['OS', 'Windows 11'],
             ['User', `NT SERVICE\\TrustedInstaller (${t('console_sys_windows')})`],
@@ -317,11 +389,119 @@ export class DevSecConsole extends HTMLElement {
         return document.createElement('span'); 
     }
 
+    // Builds a line of output. Text goes in as text, so typed input is never read as HTML
+    line(...parts) {
+        const div = document.createElement('div');
+        parts.forEach(part => {
+            if (typeof part === 'string') return div.append(part);
+            const el = document.createElement(part.href ? 'a' : 'span');
+            el.className = part.className || '';
+            el.textContent = part.text;
+            if (part.href) {
+                el.href = part.href;
+                if (!part.href.startsWith('mailto:')) {
+                    el.target = '_blank';
+                    el.rel = 'noopener noreferrer';
+                }
+                el.classList.add('console-link');
+            }
+            div.append(el);
+        });
+        return div;
+    }
+
+    block(...lines) {
+        const div = document.createElement('div');
+        div.className = 'output';
+        div.append(...lines);
+        return div;
+    }
+
+    cvCommand() {
+        return this.block(this.line(
+            { text: 'cv', className: 'command' }, ': ',
+            { text: translationService.t('cv_button'), href: getCvUrl(translationService.currentLang) }
+        ));
+    }
+
+    contactCommand() {
+        return this.block(
+            this.line({ text: 'Email', className: 'command' }, ': ', { text: ContactService.getEmail(), href: ContactService.getMailtoLink() }),
+            this.line({ text: 'LinkedIn', className: 'command' }, ': ', { text: 'nahuel-marcilli', href: 'https://www.linkedin.com/in/nahuel-marcilli' }),
+            this.line({ text: 'GitHub', className: 'command' }, ': ', { text: 'marili-mn', href: 'https://github.com/marili-mn' })
+        );
+    }
+
+    lsCommand(argument) {
+        const showHidden = /^-(a|la|al|force)\b/.test(argument);
+        const path = argument.replace(/^-\S+\s*/, '').replace(/^\.\//, '').replace(/\/$/, '');
+        const file = (text) => this.line(text);
+        const folder = (text) => this.line({ text, className: 'command' });
+
+        if (path === '' || path === '.') {
+            return this.block(
+                ...(showHidden ? [folder('.vault/')] : []),
+                folder('projects/'),
+                ...Object.keys(FILES).map(file)
+            );
+        }
+        if (path === 'projects') return this.block(...projects.map(p => file(slugify(p.title))));
+        if (path === '.vault') return this.block(file('motto.txt'));
+        return this.pathNotFound(path);
+    }
+
+    catCommand(argument) {
+        const t = (key) => translationService.t(key);
+        const path = argument.replace(/^\.\//, '').replace(/\/$/, '');
+
+        if (!path) return this.block(this.line(`${t('console_cat_usage')} `, { text: 'cat estela', className: 'command' }));
+        if (path === 'projects' || path === '.vault') {
+            return this.block(this.line(`${t('console_is_folder')} `, { text: `ls ${path}`, className: 'command' }));
+        }
+        if (path === HIDDEN_FILE) return this.block(this.line({ text: MOTTO, className: 'title' }));
+        if (FILES[path] || FILES[`${path}.txt`]) return this.selectCommandBlock(FILES[path] || FILES[`${path}.txt`]);
+
+        const slug = path.replace(/^projects\//, '');
+        const matches = projects.filter(p => slugify(p.title).includes(slug));
+        const project = projects.find(p => slugify(p.title) === slug) || (matches.length === 1 ? matches[0] : null);
+        return project ? this.projectDetail(project) : this.pathNotFound(path, slug);
+    }
+
+    projectDetail(project) {
+        const t = (key) => translationService.t(key);
+        const links = project.links || [
+            { url: project.repoUrl, labelKey: 'source_code' },
+            { url: project.demoUrl, labelKey: 'live_demo' }
+        ];
+        const description = document.createElement('div');
+        description.innerHTML = t(project.descriptionKey); // Our own text, it has <strong> tags
+
+        return this.block(
+            this.line({ text: project.title, className: 'title' }, ` (${project.dateRange})`),
+            description,
+            this.line({ text: 'Stack', className: 'command' }, `: ${project.techStack.join(', ')}`),
+            ...links.filter(link => link.url).map(link => this.line({ text: t(link.labelKey), href: link.url }))
+        );
+    }
+
+    pathNotFound(path, slug = path) {
+        const suggestion = closest(slug, projects.map(p => slugify(p.title)));
+        return this.errorWithSuggestion(`${translationService.t('console_no_path')} ${path}`, suggestion && `cat ${suggestion}`);
+    }
+
     notFoundCommand(command) {
-        const element = document.createElement('span');
-        element.innerText = `-bash: ${command}: command not found`;
-        element.classList.add('error');
-        return element;
+        const name = command.split(/\s+/)[0];
+        const project = projects.map(p => slugify(p.title)).find(slug => slug === name.toLowerCase());
+        const suggestion = project ? `cat ${project}` : closest(name.toLowerCase(), COMMANDS);
+        return this.errorWithSuggestion(`${name}: ${translationService.t('console_not_found')}`, suggestion);
+    }
+
+    errorWithSuggestion(message, suggestion) {
+        const lines = [this.line({ text: message, className: 'error' })];
+        if (suggestion) {
+            lines.push(this.line(`${translationService.t('console_did_you_mean')} `, { text: suggestion, className: 'command' }, '?'));
+        }
+        return this.block(...lines);
     }
 
     updateTemplates() {

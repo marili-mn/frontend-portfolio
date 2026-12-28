@@ -1,4 +1,5 @@
 import { translationService } from '../services/TranslationService.js';
+import { getCvUrl } from '../services/CvService.js';
 import './IdentityProfile.js';
 
 export class AboutSection extends HTMLElement {
@@ -119,15 +120,7 @@ export class AboutSection extends HTMLElement {
 
   updateCVLink() {
     const cvBtn = this.shadowRoot.querySelector('#cv-btn');
-    const currentLang = translationService.currentLang;
-    
-    if (currentLang === 'es') {
-      cvBtn.setAttribute('href', 'assets/pdf/Nahuel Marcilli - CV Ingeniería Software.pdf');
-    } else if (currentLang === 'pt') {
-      cvBtn.setAttribute('href', 'assets/htmlTemplates/resume_ats_pt.html');
-    } else {
-      cvBtn.setAttribute('href', 'assets/pdf/Nahuel Marcilli - Software Engineer Resume.pdf');
-    }
+    cvBtn.setAttribute('href', getCvUrl(translationService.currentLang));
   }
 
   render() {

@@ -117,6 +117,7 @@ main {
   align-items: center;
   gap: 8px;
   margin-top: 10px;
+  padding: 0 20px 10px;
 }
 
 input {
@@ -133,6 +134,11 @@ input {
 .command { color: var(--console-prompt); font-weight: bold; }
 .title { color: #ffbd2e; font-weight: bold; } /* Accent color */
 .error { color: #ff5f56; }
+
+/* cat, ls, cv, contact */
+.output { margin: 6px 0; overflow-wrap: anywhere; }
+.console-link { color: inherit; text-decoration: underline; }
+.console-link:hover { color: var(--console-prompt); }
 
 /* sysinfo / winfetch */
 .fetch { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 10px 0; }
