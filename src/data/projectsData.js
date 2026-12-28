@@ -6,6 +6,7 @@ export const projects = [
     techStack: ["ts", "nextjs", "react"],
     repoUrl: "https://github.com/marili-mn/estela",
     demoUrl: "https://estela.amplify.app",
+    previewImage: "assets/img/estela-preview.jpg", // The demo refuses to load in an iframe
     hasPreview: true,
     dateRange: "Dec 2026"
   },

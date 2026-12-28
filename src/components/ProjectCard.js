@@ -45,7 +45,7 @@ export class ProjectCard extends HTMLElement {
   }
 
   setupPreviewListeners() {
-    if (!this.projectData.hasPreview) return;
+    if (!this.projectData.hasPreview || this.projectData.previewImage) return;
     
     // Disable hover preview on devices that do not support hover (e.g., touchscreens)
     if (!window.matchMedia('(hover: hover)').matches) return;
@@ -77,7 +77,7 @@ export class ProjectCard extends HTMLElement {
   }
 
   render() {
-    const { title, descriptionKey, techStack, repoUrl, demoUrl, dateRange, links } = this.projectData;
+    const { title, descriptionKey, techStack, repoUrl, demoUrl, dateRange, links, previewImage } = this.projectData;
     
     // Generate Links HTML
     let linksHtml = '';
@@ -198,7 +198,7 @@ export class ProjectCard extends HTMLElement {
         }
         
         .project.with-preview:hover .project-preview {
-            opacity: 0.3; /* Vuelve a 0.3 */
+            opacity: 0.1; /* Faint, so the card text stays readable */
             transform: scale(1);
         }
 
@@ -206,6 +206,8 @@ export class ProjectCard extends HTMLElement {
             width: 100%;
             height: 100%;
             border: none;
+            object-fit: cover;
+            object-position: top;
             filter: grayscale(0.3) contrast(1.1); 
             transition: filter 0.4s ease;
         }
@@ -390,7 +392,9 @@ export class ProjectCard extends HTMLElement {
           </div>
         </div>
         <div class="project-preview">
-           <iframe src="" frameborder="0" class="preview-iframe"></iframe>
+           ${previewImage
+             ? `<img src="${previewImage}" alt="" class="preview-iframe" loading="lazy">`
+             : '<iframe src="" frameborder="0" class="preview-iframe"></iframe>'}
         </div>
       </article>
     `;
