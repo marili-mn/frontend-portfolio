@@ -299,10 +299,10 @@ export class AppHeader extends HTMLElement {
                     <a href="#about" class="nav__link link--nav active-link" data-translate="nav_about">Sobre mí</a>
                   </li>
                   <li class="nav__item">
-                    <a href="#skills" class="nav__link link--nav" data-translate="nav_skills">Habilidades</a>
+                    <a href="#projects" class="nav__link link--nav" data-translate="nav_projects">Proyectos</a>
                   </li>
                   <li class="nav__item">
-                    <a href="#projects" class="nav__link link--nav" data-translate="nav_projects">Proyectos</a>
+                    <a href="#skills" class="nav__link link--nav" data-translate="nav_skills">Habilidades</a>
                   </li>
                   <li class="nav__item">
                     <a href="#contact" class="nav__link link--nav" data-translate="nav_contact">Contacto</a>
