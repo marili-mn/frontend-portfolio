@@ -7,11 +7,13 @@ export const skills = {
       { name: "Bootstrap", icon: "bootstrap" },
       { name: "React", icon: "react" },
       { name: "Next.js", icon: "nextjs" },
+      { name: "Angular", icon: "angular" },
       { name: "Vue", icon: "vue" }
     ],
     backend: [
       { name: "Node.js", icon: "nodejs" },
       { name: "Express.js", icon: "express" },
+      { name: "NestJS", icon: "nestjs" },
       { name: "Python", icon: "py" },
       { name: "Django", icon: "django" },
       { name: "FastAPI", icon: "fastapi" },
